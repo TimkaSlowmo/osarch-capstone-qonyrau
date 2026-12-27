@@ -1,0 +1,3 @@
+# /etc/sudoers.d/qonyrau  (install: sudo visudo -cf this-file && sudo install -m 440 this-file /etc/sudoers.d/qonyrau)
+# admin may run ONLY the onboarding script as root without a password (used by Add-Employee.ps1 over SSH).
+admin ALL=(root) NOPASSWD: /opt/qonyrau/scripts/bash/onboard.sh

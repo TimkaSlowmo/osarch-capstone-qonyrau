@@ -1,0 +1,3 @@
+# Linux scripts must keep LF line endings, even when cloned on Windows.
+*.sh text eol=lf
+sudoers-qonyrau text eol=lf
