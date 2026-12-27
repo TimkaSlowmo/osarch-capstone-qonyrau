@@ -1,0 +1,9 @@
+#cloud-config
+# First-boot settings for lin01 (Ubuntu VM). The key below is replaced with the admin's public key by Start-Lin01.ps1.
+hostname: lin01
+manage_etc_hosts: true
+ssh_pwauth: false
+package_update: false
+package_upgrade: false
+ssh_authorized_keys:
+  - ssh-ed25519 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX

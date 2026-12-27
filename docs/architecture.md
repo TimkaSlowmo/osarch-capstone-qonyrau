@@ -17,4 +17,6 @@
 | win01 | operator PC (golden image) and admin console for the scripts | 192.168.56.20/24 static |
 | win02 (optional) | second clone of the same image: proves "identical" and "five minutes" | 192.168.56.21/24 static |
 
+Test setup used on 27.12.2026: win01 is a physical Windows 11 laptop, lin01 is a QEMU VM on it, reached through 127.0.0.1:2222 instead of the host-only network. The network above is still to be built.
+
 How a broken PC comes back: import the golden image (VM export on lin01) → set name/IP → `Add-Employee.ps1 -FromRoster` → operator logs in, their files are on the share. Target: under five minutes, timed in the demo.

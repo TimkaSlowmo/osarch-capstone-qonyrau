@@ -1,0 +1,49 @@
+﻿Milestone 2 test run, 2026-12-27 23:04
+win01 = a Windows laptop, lin01 = Ubuntu 24.04 VM in QEMU on the same laptop (not on the host-only network from architecture.md yet)
+The image version label on win01 was written by this script: the laptop was not built from the golden image.
+--- win01 -> lin01 over SSH (the QEMU user network forwards one port and does not carry ping)
+lin01
+Linux 6.8.0-155-generic
+lo               UNKNOWN        127.0.0.1/8 
+enp0s2           UP             10.0.2.15/24 metric 100 
+--- onboarding test.op, run 1
+user test.op created
+
+Name    Enabled
+----    -------
+test.op    True
+group: operators
+user test.op created
+uid=1002(test.op) gid=1002(test.op) groups=1002(test.op),1001(operators)
+temporary password for test.op (shown once, same on both nodes): [hidden]
+
+
+--- onboarding test.op, run 2
+user test.op exists, password not changed
+
+Name    Enabled
+----    -------
+test.op    True
+group: operators
+user test.op exists, password not changed
+uid=1002(test.op) gid=1002(test.op) groups=1002(test.op),1001(operators)
+
+
+--- check on both nodes
+
+Name    Enabled Description
+----    ------- -----------
+test.op True               
+
+
+uid=1002(test.op) gid=1002(test.op) groups=1002(test.op),1001(operators)
+--- inventory
+
+host            role     cpu                                        ram_gb disk_gb os_build          image_version  apps_hash       
+----            ----     ---                                        ------ ------- --------          -------------  ---------       
+DESKTOP-5K2OMPQ operator AMD Ryzen 7 PRO 5850U with Radeon Graphics   14.8     476 26300             qonyrau-op-1.0 03731bb8a5598796
+lin01           server   QEMU TCG CPU version 2.5+                     1.9       9 6.8.0-155-generic none           ebdca5353067234b
+
+
+IDENTICAL: 1 operator PC(s), image qonyrau-op-1.0
+saved: reports/inventory.csv

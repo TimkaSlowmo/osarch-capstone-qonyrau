@@ -49,3 +49,10 @@
 **Chose:** inventory columns os_build, image_version and apps_hash (SHA-256 of the sorted program list); `Collect-Inventory.ps1` prints IDENTICAL or the fields that differ
 **Why:** the client asked for proof, not a promise; one hash column shows a changed program at a glance.
 **Cost:** a hash says *that* something differs, not *what*; for that, compare the two program lists.
+
+## Decision 8: QEMU without hardware acceleration for the Milestone 2 test
+**Date:** 27.12.2026 (proposed, confirm with the team)
+**Considered:** Ubuntu in WSL2, VirtualBox, QEMU with software emulation
+**Chose:** an Ubuntu 24.04 VM in QEMU, software emulation (tcg), SSH through a forwarded port on 127.0.0.1
+**Why:** WSL2 was tried first: Windows 11 build 26300 on this laptop could not enable VirtualMachinePlatform (error 0xc1900401). Software emulation needs no Windows virtualization features.
+**Cost:** slow (first boot took about two minutes), the port forward does not carry ping, and it is not the host-only network from decision 1. For the defence both nodes must be on the real network.

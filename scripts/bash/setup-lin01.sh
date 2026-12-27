@@ -10,7 +10,8 @@ if ! [ -x /usr/sbin/sshd ]; then
   for _ in $(seq 12); do apt-get update -qq && break; sleep 10; done
   DEBIAN_FRONTEND=noninteractive apt-get -o DPkg::Lock::Timeout=300 install -y -qq openssh-server sudo >/dev/null
 fi
-id admin >/dev/null 2>&1 || useradd --create-home --shell /bin/bash admin
+# Primary group is users, not admin: Ubuntu's sudoers file gives the group admin full rights.
+id admin >/dev/null 2>&1 || useradd --create-home --shell /bin/bash --gid users admin
 grp="$(id -gn admin)"
 install -d -m 700 -o admin -g "$grp" /home/admin/.ssh
 touch /home/admin/.ssh/authorized_keys

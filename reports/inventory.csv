@@ -1,0 +1,3 @@
+﻿"host","role","cpu","ram_gb","disk_gb","os","os_build","image_version","apps_hash","collected"
+"DESKTOP-5K2OMPQ","operator","AMD Ryzen 7 PRO 5850U with Radeon Graphics","14.8","476","Майкрософт Windows 11 Pro","26300","qonyrau-op-1.0","03731bb8a5598796","2026-12-27"
+"lin01","server","QEMU TCG CPU version 2.5+","1.9","9","Ubuntu 24.04.5 LTS","6.8.0-155-generic","none","ebdca5353067234b","2026-12-27"
