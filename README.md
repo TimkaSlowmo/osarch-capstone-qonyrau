@@ -23,12 +23,10 @@ Milestone 2 test on one laptop: `powershell -ExecutionPolicy Bypass -File Run-M2
 | Run-M2.ps1 | win01 | Milestone 2 test run on one laptop: starts and prepares lin01, onboards test.op twice, inventory, evidence, removes test.op | drives Windows and calls lin01 over SSH |
 | scripts/bash/setup-lin01.sh | lin01 | SSH, the admin account, copies the scripts, sudo rule | bash: package manager and system files |
 
-## Roles (agreed in writing — fill in and commit)
+## Roles
 | Member | Owns | Reviews |
 |---|---|---|
 | Jaxibekov Temirlan | lin01, onboarding, inventory | Windows image |
-| Adilkhan Adiya | ____ | ____ |
-| Potapov Yaroslav | ____ | ____ |
 
 Everyone must be able to explain every line (60-second rule).
 
